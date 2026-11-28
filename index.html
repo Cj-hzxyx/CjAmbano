@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CJ Ambano — Computer Engineering Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="bg-canvas" class="no-print" aria-hidden="true"></canvas>
+  <div class="radar-backdrop no-print" aria-hidden="true"></div>
+
+  <!-- ================= SCREEN 0: WELCOME ================= -->
+  <section id="screen-welcome" class="screen active no-print">
+    <div class="welcome-wrapper">
+      <header class="metal-plate hero-banner">
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <span class="rivet bl"></span><span class="rivet br"></span>
+        <div class="hero-crest">◆ SYSTEM ONLINE ◆</div>
+        <h1 id="welcome-name">CJ AMBANO</h1>
+        <div id="welcome-sub" class="hero-sub-pill">COMPUTER ENGINEERING PORTFOLIO</div>
+      </header>
+
+      <div class="welcome-grid">
+        <!-- Left Engineer Preview -->
+        <div class="hud-panel welcome-card">
+          <div class="panel-header-bar">ENGINEER PROFILE</div>
+          <div id="welcome-avatar" class="avatar-frame large"></div>
+          <h2 id="welcome-fullname">Cj T. Ambano</h2>
+          <p id="welcome-school" class="cyan-glow-text">3rd Year BSCpE · PUP Parañaque</p>
+          <div class="badge-preview">
+            <span class="mini-chip">Hardware</span>
+            <span class="mini-chip">Logic Design</span>
+            <span class="mini-chip">Software</span>
+          </div>
+        </div>
+
+        <!-- Center Start Portal -->
+        <div class="hud-panel welcome-center">
+          <div class="portal-ring outer"></div>
+          <div class="portal-ring inner"></div>
+          <p class="portal-kicker">4 INTERACTIVE CHALLENGES</p>
+          <button type="button" id="btn-start-adventure" class="btn-3d btn-start">
+            START ADVENTURE
+          </button>
+          <button type="button" id="btn-skip-to-resume" class="btn-3d btn-sm btn-skip">
+            Skip Challenges → View Full Resume
+          </button>
+        </div>
+
+        <!-- Right Quest Map -->
+        <div class="hud-panel welcome-card">
+          <div class="panel-header-bar">QUEST STAGES</div>
+          <ul class="quest-preview-list">
+            <li><span class="q-num">01</span> Component Match → About &amp; Education</li>
+            <li><span class="q-num">02</span> LED Circuit → Technical Skills</li>
+            <li><span class="q-num">03</span> AND Logic Gate → Experience &amp; Orgs</li>
+            <li><span class="q-num">04</span> Mech Sentinel Boss → Projects</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 1: GAMEPLAY HUD + LEVELS ================= -->
+  <section id="screen-game" class="screen no-print">
+    <div class="game-layout">
+      <!-- Persistent Left Engineer Sidebar -->
+      <aside class="hud-panel engineer-sidebar">
+        <div class="panel-header-bar">ENGINEER</div>
+
+        <div class="sidebar-profile">
+          <div id="sidebar-avatar" class="avatar-frame"></div>
+          <h2 id="sidebar-name">Cj T. Ambano</h2>
+          <p id="sidebar-role" class="cyan-glow-text small">3rd Year BSCpE</p>
+        </div>
+
+        <div class="xp-section">
+          <div class="xp-row">
+            <span>MISSION PROGRESS</span>
+            <span id="xp-label">LVL 1 / 4</span>
+          </div>
+          <div class="xp-track">
+            <div id="xp-bar-fill" class="xp-fill"></div>
+          </div>
+        </div>
+
+        <div class="gems-section">
+          <div class="sub-label">COLLECTED CORES</div>
+          <div id="gems-row" class="gems-row"></div>
+        </div>
+
+        <div class="skills-hud">
+          <div class="sub-label">SKILL GRID</div>
+          <div id="skill-grid" class="skill-grid">
+            <div class="skill-slot" data-lvl="1" title="Resistance">Ω</div>
+            <div class="skill-slot" data-lvl="1" title="Power">V+</div>
+            <div class="skill-slot" data-lvl="2" title="Optoelectronics">LED</div>
+            <div class="skill-slot" data-lvl="2" title="Code">&lt;/&gt;</div>
+            <div class="skill-slot" data-lvl="3" title="Digital Logic">&amp;</div>
+            <div class="skill-slot" data-lvl="3" title="Systems">IC</div>
+            <div class="skill-slot" data-lvl="4" title="Robotics">CPU</div>
+            <div class="skill-slot" data-lvl="4" title="Mastery">★</div>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button type="button" id="btn-view-full-top" class="btn-3d btn-sm">
+            <svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            View Full Resume
+          </button>
+          <button type="button" id="btn-restart-top" class="btn-3d btn-sm btn-dark">
+            <svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Restart Game
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Right Challenge / Unlocked Info Stage -->
+      <main class="hud-panel stage-panel">
+        <div id="stage-container"></div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: THE END ================= -->
+  <section id="screen-end" class="screen no-print">
+    <div class="hud-panel end-box">
+      <div class="panel-header-bar">MISSION COMPLETE</div>
+      <div id="end-avatar" class="avatar-frame"></div>
+      <div class="end-gems-showcase" id="end-gems-showcase"></div>
+      <h1 class="end-title">THE END</h1>
+      <p class="end-sub">
+        All 4 circuit challenges cleared and <strong>Mech Sentinel</strong> defeated!
+      </p>
+      <p class="end-desc">
+        You can now view my complete resume freely without challenges, save it as a PDF,
+        or restart the game to play the challenges again.
+      </p>
+      <div class="end-actions">
+        <button type="button" id="btn-end-view-resume" class="btn-3d">
+          <svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          View Full Resume (No Challenges)
+        </button>
+        <button type="button" id="btn-end-play-again" class="btn-3d btn-dark">
+          <svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Play Challenges Again
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: FULL RESUME (NO CHALLENGES & PRINTABLE) ================= -->
+  <section id="screen-full-resume" class="screen">
+    <div class="full-resume-shell">
+      <div class="hud-panel full-toolbar">
+        <div class="full-id-row">
+          <div id="full-avatar" class="avatar-frame small-frame"></div>
+          <div>
+            <span class="sub-label no-print">FREE-BROWSE MODE · ALL RESUME DATA UNLOCKED</span>
+            <h2 id="full-header-name">Cj T. Ambano</h2>
+            <p id="full-header-sub" class="cyan-glow-text small">3rd Year Computer Engineering Student · PUP Parañaque</p>
+          </div>
+        </div>
+        <div class="full-toolbar-btns no-print">
+          <button type="button" id="btn-full-play-again" class="btn-3d btn-sm">
+            <svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>
+            Play Challenges Again
+          </button>
+          <button type="button" id="btn-full-print" class="btn-3d btn-sm btn-dark">
+            <svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Save as PDF
+          </button>
+        </div>
+      </div>
+
+      <div id="full-resume-content" class="full-resume-grid"></div>
+    </div>
+  </section>
+</body>
+</html>
