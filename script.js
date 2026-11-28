@@ -1066,7 +1066,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${VEC.external} <span>View Live</span>
                   </a>
                 </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-top:6px;">
+                <div style="display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-top:6px;">
                   <h4>${pr.name}</h4>
                   <span class="mini-chip">${pr.role}</span>
                 </div>
