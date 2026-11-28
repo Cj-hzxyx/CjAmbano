@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
     external: `<svg class="vec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
   };
 
-  // --- CLICKABLE PHOTO LIGHTBOX MODAL (WITH THE SAME ORNATE HUD BORDER) ---
+  // --- CLICKABLE PHOTO LIGHTBOX MODAL ---
   const photoModal = document.createElement("div");
   photoModal.id = "photo-modal";
   photoModal.className = "email-modal-overlay hidden no-print";
@@ -869,7 +869,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="contact-tile">
             <span class="tile-icon">${VEC.mail}</span>
             <div>
-              <span class="tile-label">EMAIL</span>
+              <span class="tile-label">EMAIL (CLICK TO MESSAGE)</span>
               <button type="button" class="email-link-btn open-email-modal">${RESUME_DATA.contact.email}</button>
             </div>
           </div>
@@ -1057,7 +1057,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ${RESUME_DATA.projects
           .map(
             (pr) => `
-            <article class="project-tile">
+            <article class="project-tile" style="justify-content:flex-start; gap:12px;">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                   <span class="info-date">${pr.tag}</span>
@@ -1066,12 +1066,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${VEC.external} <span>View Live</span>
                   </a>
                 </div>
-                <div style="display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-top:6px;">
+                <div style="display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-top:8px;">
                   <h4>${pr.name}</h4>
                   <span class="mini-chip">${pr.role}</span>
                 </div>
               </div>
-              <p>${pr.desc}</p>
+
+              <p style="flex:1; margin:0;">${pr.desc}</p>
 
               <div class="proj-carousel">
                 <div class="proj-viewport">
@@ -1098,7 +1099,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
               </div>
 
-              <div class="pill-list">
+              <div class="pill-list" style="min-height:58px; align-content:flex-start; margin-top:2px;">
                 ${pr.stack.map((st) => `<span>${st}</span>`).join("")}
               </div>
             </article>`
